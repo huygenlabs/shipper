@@ -665,8 +665,13 @@ final class Store {
 
     func add(_ urls: [URL]) {
         guard let target = selection else { return }
-        for url in urls where url.isFileURL && ["ipa", "pkg"].contains(url.pathExtension.lowercased())
-            && unfinished(url, target) == nil {
+        for url in urls.map(\.standardizedFileURL) where url.isFileURL && ["ipa", "pkg"].contains(url.pathExtension.lowercased()) {
+            // A drop is a fresh build: only a row still running for this path blocks it. An idle row for the same
+            // path (failed, verified, stopped) is replaced; one already sent to Apple stays as history.
+            if let old = unfinished(url, target) {
+                if old.isPending { continue }
+                if old.deliveryID == nil { jobs.removeAll { $0 === old } }
+            }
             start(enqueue(url, target), deliver: false)  // verify on add; Deliver unlocks once it passes
         }
     }

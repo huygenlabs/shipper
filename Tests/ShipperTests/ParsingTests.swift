@@ -125,6 +125,22 @@ import Testing
     #expect(Store().jobs.isEmpty)
 }
 
+/// Re-dropping a path whose earlier build failed or was only verified replaces that row instead of being ignored.
+@MainActor @Test func replacesIdleRowOnRedrop() {
+    let url = URL(fileURLWithPath: "/tmp/Redrop.ipa"), target = Target(appleID: "nobody@example.invalid", publicID: nil)
+    let store = Store()
+    store.selection = target
+    for state in [Job.State.failed, .verified, .stopped] {
+        let old = Job(url: url, target: target)
+        old.state = state
+        store.jobs = [old]
+        store.add([url])
+        #expect(store.jobs.count == 1)
+        #expect(store.jobs.first !== old)
+    }
+    store.jobs = []
+}
+
 @Test func comparesVersionsNumerically() {
     #expect(Updater.isNewer("1.1", than: "1.0"))
     #expect(Updater.isNewer("1.10", than: "1.9"))

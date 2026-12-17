@@ -106,6 +106,7 @@ enum NotificationService {
     }
 
     @MainActor static func failure(_ job: Job, message: String) {
+        guard Bundle.main.bundleIdentifier != nil else { return }  // no notification center outside the .app (swift test)
         let content = UNMutableNotificationContent()
         content.title = "Build delivery failed"
         content.subtitle = job.name
