@@ -6,50 +6,54 @@
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
 	<string>Shipper</string>
-	<key>CFBundleName</key>
-	<string>Shipper</string>
-	<key>CFBundleIconFile</key>
-	<string>AppIcon</string>
-	<key>CFBundleExecutable</key>
-	<string>Shipper</string>
-	<key>CFBundleIdentifier</key>
-	<string>com.huygenlabs.shipper</string>
-	<key>CFBundlePackageType</key>
-	<string>APPL</string>
-	<key>CFBundleShortVersionString</key>
-	<string>1.4.0</string>
-	<key>CFBundleVersion</key>
-	<string>11</string>
-	<key>NSHumanReadableCopyright</key>
-	<string>Copyright © 2026 HuygenLabs</string>
-	<key>LSMinimumSystemVersion</key>
-	<string>14.0</string>
-	<key>LSApplicationCategoryType</key>
-	<string>public.app-category.developer-tools</string>
-	<key>NSHighResolutionCapable</key>
-	<true/>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>ipa</string>
+			</array>
 			<key>CFBundleTypeName</key>
 			<string>iOS App</string>
-			<key>CFBundleTypeExtensions</key>
-			<array><string>ipa</string></array>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>LSHandlerRank</key>
 			<string>Alternate</string>
 		</dict>
 		<dict>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>pkg</string>
+			</array>
 			<key>CFBundleTypeName</key>
 			<string>macOS App</string>
-			<key>CFBundleTypeExtensions</key>
-			<array><string>pkg</string></array>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>LSHandlerRank</key>
 			<string>Alternate</string>
 		</dict>
 	</array>
+	<key>CFBundleExecutable</key>
+	<string>Shipper</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.huygenlabs.shipper</string>
+	<key>CFBundleName</key>
+	<string>Shipper</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.4.1</string>
+	<key>CFBundleVersion</key>
+	<string>12</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.developer-tools</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright © 2026 HuygenLabs</string>
 </dict>
 </plist>

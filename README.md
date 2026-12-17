@@ -76,7 +76,7 @@ To install only the AI tools without the Shipper app, see
 
 ```sh
 shasum -a 256 ~/Downloads/Shipper.dmg
-# fd7dd39383d7dd3b84c43b7b300bdfc7fd88bdd456a669d6044132e57a4097c1
+# e205b285fbe0506c5abface590df38847192b02dbf300400032ccada1cda6e0e
 ```
 
 ## Use Shipper
